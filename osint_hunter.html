@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Hunter - Jeu d'Investigation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #2196f3;
+            font-size: 2.5em;
+        }
+        .game-area {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .tool-button {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .tool-button:hover {
+            background-color: #0d8bf2;
+            transform: scale(1.05);
+        }
+        .score {
+            font-size: 24px;
+            margin: 20px 0;
+            color: #4caf50;
+        }
+        .target {
+            font-size: 18px;
+            margin: 20px 0;
+            color: #ff9800;
+            background-color: #2a2a2a;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .tool-description {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-top: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #2a2a2a;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .github-link {
+            color: #2196f3;
+            text-decoration: none;
+        }
+        .github-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕵️‍♂️ OSINT Hunter</h1>
+        <p>Utilisez vos outils OSINT pour résoudre des défis et gagner des points !</p>
+
+        <div class="score">
+            Score: <span id="score">0</span>
+        </div>
+
+        <div class="target">
+            <strong>Défi actuel :</strong> <span id="target">Trouvez des informations sur un domaine</span>
+        </div>
+
+        <div class="game-area">
+            <h2>🛠️ Vos Outils OSINT</h2>
+            <p>Cliquez sur un outil pour l'utiliser et résoudre le défi.</p>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+                <!-- Ligne 1 -->
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('X-osint', 'https://github.com/DarkWarrior001/X-osint')">
+                        X-osint
+                    </button>
+                    <div class="tool-description">
+                        Analyse des réseaux sociaux et des données publiques.
+                        <br><a href="https://github.com/DarkWarrior001/X-osint" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('SpiderFoot', 'https://github.com/DarkWarrior001/spiderfoot')">
+                        SpiderFoot
+                    </button>
+                    <div class="tool-description">
+                        Collecte automatisée de données OSINT.
+                        <br><a href="https://github.com/DarkWarrior001/spiderfoot" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('awesome-osint', 'https://github.com/DarkWarrior001/awesome-osint')">
+                        awesome-osint
+                    </button>
+                    <div class="tool-description">
+                        Liste complète d'outils et ressources OSINT.
+                        <br><a href="https://github.com/DarkWarrior001/awesome-osint" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Ligne 2 -->
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('WireTapper', 'https://github.com/DarkWarrior001/WireTapper')">
+                        WireTapper
+                    </button>
+                    <div class="tool-description">
+                        Analyse des communications et des réseaux.
+                        <br><a href="https://github.com/DarkWarrior001/WireTapper" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('MalwareSourceCode', 'https://github.com/DarkWarrior001/MalwareSourceCode')">
+                        MalwareSourceCode
+                    </button>
+                    <div class="tool-description">
+                        Base de données de codes malveillants pour l'analyse.
+                        <br><a href="https://github.com/DarkWarrior001/MalwareSourceCode" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('Hacks', 'https://github.com/DarkWarrior001/Hacks')">
+                        Hacks
+                    </button>
+                    <div class="tool-description">
+                        Collection de scripts et outils pour l'analyse de sécurité.
+                        <br><a href="https://github.com/DarkWarrior001/Hacks" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Ligne 3 -->
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('SHAURYA-OS', 'https://github.com/DarkWarrior001/SHAURYA-OS-UPDATED-V1')">
+                        SHAURYA-OS
+                    </button>
+                    <div class="tool-description">
+                        Système d'exploitation axé sur la sécurité et l'OSINT.
+                        <br><a href="https://github.com/DarkWarrior001/SHAURYA-OS-UPDATED-V1" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('openclaw-android-assistant', 'https://github.com/DarkWarrior001/openclaw-android-assistant')">
+                        openclaw-android-assistant
+                    </button>
+                    <div class="tool-description">
+                        Assistant Android pour l'OSINT.
+                        <br><a href="https://github.com/DarkWarrior001/openclaw-android-assistant" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('clawhip', 'https://github.com/DarkWarrior001/clawhip')">
+                        clawhip
+                    </button>
+                    <div class="tool-description">
+                        Outil pour l'analyse des données et des réseaux.
+                        <br><a href="https://github.com/DarkWarrior001/clawhip" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+
+                <div style="margin: 10px;">
+                    <button class="tool-button" onclick="useTool('termux-junk-cleaner', 'https://github.com/DarkWarrior001/termux-junk-cleaner')">
+                        termux-junk-cleaner
+                    </button>
+                    <div class="tool-description">
+                        Nettoyage des fichiers inutiles dans Termux.
+                        <br><a href="https://github.com/DarkWarrior001/termux-junk-cleaner" class="github-link" target="_blank">Voir sur GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const targets = [
+            "Trouvez des informations sur un domaine (ex: example.com)",
+            "Identifiez les réseaux sociaux associés à une adresse email",
+            "Analysez les métadonnées d'une image téléchargée",
+            "Trouvez les IPs liées à un site web",
+            "Récupérez les informations de contact d'une entreprise",
+            "Détectez les vulnérabilités d'un système avec des outils automatisés",
+            "Analysez un fichier malveillant pour en extraire des informations",
+            "Utilisez un outil Android pour collecter des données OSINT",
+            "Nettoyez les fichiers temporaires dans Termux pour optimiser vos analyses",
+            "Explorez une base de données de codes malveillants pour identifier des menaces"
+        ];
+        let currentTargetIndex = 0;
+
+        // Mise à jour de la cible
+        function updateTarget() {
+            document.getElementById("target").textContent = targets[currentTargetIndex];
+        }
+
+        // Utilisation d'un outil OSINT
+        function useTool(toolName, githubLink) {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `
+                <p>⏳ Utilisation de <strong>${toolName}</strong> pour investiguer...</p>
+                <p>Redirection vers <a href="${githubLink}" class="github-link" target="_blank">${githubLink}</a> pour plus d'informations.</p>
+            `;
+
+            // Simulation d'une recherche
+            setTimeout(() => {
+                const results = {
+                    "X-osint": `🔍 ${toolName} : Analyse terminée. 8 profils sociaux et 3 adresses email trouvées.`,
+                    "SpiderFoot": `🕷️ ${toolName} : Scan terminé. 15 résultats (emails, IPs, sous-domaines).`,
+                    "awesome-osint": `📚 ${toolName} : Liste de 50 outils recommandés pour cette cible.`,
+                    "WireTapper": `📡 ${toolName} : Analyse des communications terminée. 5 connexions suspectes détectées.`,
+                    "MalwareSourceCode": `💻 ${toolName} : 10 échantillons de malwares analysés. 3 correspondances trouvées.`,
+                    "Hacks": `🔧 ${toolName} : 7 scripts exécutés. 2 vulnérabilités identifiées.`,
+                    "SHAURYA-OS": `🖥️ ${toolName} : Système prêt pour l'analyse. 10 modules OSINT activés.`,
+                    "openclaw-android-assistant": `📱 ${toolName} : Assistant Android lancé. Collecte de données en cours.`,
+                    "clawhip": `🕸️ ${toolName} : Analyse des réseaux terminée. 12 nœuds identifiés.`,
+                    "termux-junk-cleaner": `🧹 ${toolName} : Nettoyage terminé. 500 Mo libérés.`
+                };
+
+                resultDiv.innerHTML = `
+                    <p>✅ <strong>${toolName}</strong> : ${results[toolName]}</p>
+                    <p>🎯 <strong>Défi résolu !</strong> +20 points.</p>
+                    <p>🔗 <a href="${githubLink}" class="github-link" target="_blank">Accéder à ${toolName} sur GitHub</a></p>
+                `;
+
+                // Mise à jour du score
+                score += 20;
+                document.getElementById("score").textContent = score;
+
+                // Passer à la cible suivante
+                currentTargetIndex = (currentTargetIndex + 1) % targets.length;
+                updateTarget();
+            }, 2000);
+        }
+
+        // Initialisation
+        updateTarget();
+    </script>
+</body>
+</html>
